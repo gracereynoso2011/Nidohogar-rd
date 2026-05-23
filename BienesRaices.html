@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NidoHogar – Tu hogar ideal te espera</title>
+ 
+  <!-- FUENTES -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+ 
+  <!-- LIBRERÍA 1: Leaflet.js (mapas interactivos) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+ 
+  <!-- LIBRERÍA 2: Chart.js (gráficas) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+ 
+  <link rel="stylesheet" href="BienesRaices.css" />
+</head>
+<body>
+ 
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="logo">Nido<span>Hogar</span></div>
+  <ul class="nav-links">
+    <li><a href="#propiedades">Propiedades</a></li>
+    <li><a href="#mapa-section">Mapa</a></li>
+    <li><a href="#estadisticas">Estadísticas</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="btn-nav" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Hablar con un asesor</button>
+</nav>
+ 
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✦ Más de 500 familias satisfechas</div>
+  <h1>Encuentra el hogar<br/>que <em>siempre soñaste</em></h1>
+  <p>En NidoHogar te ayudamos a encontrar la propiedad perfecta con asesoría personalizada y las mejores opciones del mercado.</p>
+  <div class="hero-btns">
+    <a href="#propiedades" class="btn-primary">Ver propiedades</a>
+    <a href="#contacto" class="btn-outline">Hablar con un asesor</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><strong>500+</strong><span>Familias felices</span></div>
+    <div class="stat"><strong>120+</strong><span>Propiedades activas</span></div>
+    <div class="stat"><strong>8 años</strong><span>De experiencia</span></div>
+  </div>
+</section>
+ 
+<!-- BUSQUEDA -->
+<div class="search-bar">
+  <div class="search-group"><label>Operación</label><select><option>Comprar</option><option>Alquilar</option></select></div>
+  <div class="search-group"><label>Tipo</label><select><option>Todos</option><option>Casa</option><option>Apartamento</option><option>Villa</option><option>Terreno</option></select></div>
+  <div class="search-group"><label>Ubicación</label><input type="text" placeholder="Ciudad o sector..." /></div>
+  <div class="search-group"><label>Precio máximo</label><select><option>Sin límite</option><option>$100,000</option><option>$200,000</option><option>$500,000</option><option>$1,000,000</option></select></div>
+  <button class="btn-buscar">Buscar</button>
+</div>
+ 
+<!-- CLIMA: API externa wttr.in -->
+<div class="clima-bar">
+  <span class="clima-titulo">🌤 Clima en Santo Domingo hoy:</span>
+  <span><strong id="climaTemp">Cargando...</strong></span>
+  <span id="climaDesc">—</span>
+  <span>💧 Humedad: <strong id="climaHum">—</strong></span>
+  <span class="clima-nota">Fuente: wttr.in (API gratuita)</span>
+</div>
+ 
+<!-- PROPIEDADES -->
+<section id="propiedades">
+  <div class="section-header">
+    <div><h2 class="section-title">Propiedades destacadas</h2><p class="section-sub">Las mejores opciones seleccionadas para ti</p></div>
+    <a href="#" class="ver-mas">Ver todas →</a>
+  </div>
+  <div class="filtros">
+    <button class="filtro activo" onclick="filtrar(this,'todos')">Todos</button>
+    <button class="filtro" onclick="filtrar(this,'casa')">Casas</button>
+    <button class="filtro" onclick="filtrar(this,'apartamento')">Apartamentos</button>
+    <button class="filtro" onclick="filtrar(this,'villa')">Villas</button>
+    <button class="filtro" onclick="filtrar(this,'terreno')">Terrenos</button>
+  </div>
+  <div class="grid-propiedades">
+ 
+    <!-- CASAS — imágenes con lazy loading (data-src en vez de src) -->
+    <div class="card" data-tipo="casa">
+      <div class="card-img-wrap"><img data-src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=400&q=80" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Casa" class="lazy"><div class="tag-precio">$185,000</div><div class="tag-tipo">Casa</div></div>
+      <div class="card-body"><h3>Casa Familiar en Los Jardines</h3><p class="card-ubicacion">📍 Santo Domingo Norte</p><div class="card-detalles"><span>🛏 4 hab.</span><span>🚿 3 baños</span><span>📐 210 m²</span></div></div>
+    </div>
+    <div class="card" data-tipo="casa">
+      <div class="card-img-wrap"><img data-src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Casa" class="lazy"><div class="tag-precio">$265,000</div><div class="tag-tipo">Casa</div></div>
+      <div class="card-body"><h3>Casa con Jardín en La Julia</h3><p class="card-ubicacion">📍 La Julia, Santo Domingo</p><div class="card-detalles"><span>🛏 3 hab.</span><span>🚿 2 baños</span><span>📐 175 m²</span></div></div>
+    </div>
+    <div class="card" data-tipo="casa">
+      <div class="card-img-wrap"><img data-src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400&q=80" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Casa" class="lazy"><div class="tag-precio">$145,000</div><div class="tag-tipo">Casa</div></div>
+      <div class="card-body"><h3>Casa Residencial en Los Alcarrizos</h3><p class="card-ubicacion">📍 Los Alcarrizos, S.D.</p><div class="card-detalles"><span>🛏 3 hab.</span><span>🚿 2 baños</span><span>📐 130 m²</span></div></div>
+    </div>
+    <div class="card" data-tipo="casa">
+      <div class="card-img-wrap"><img data-src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&q=80" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Casa" class="lazy"><div class="tag-precio">$320,000</div><div class="tag-tipo">Casa</div></div>
+      <div class="card-body"><h3>Casa de Lujo en Arroyo Hondo</h3><p class="card-ubicacion">📍 Arroyo Hondo, S.D.</p><div class="card-detalles"><span>🛏 5 hab.</span><span>🚿 4 baños</span><span>📐 290 m²</span></div></div>
+    </div>
+    <div class="card" data-tipo="casa">
+      <div class="card-img-wrap"><img data-src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Casa" class="lazy"><div class="tag-precio">$198,000</div><div class="tag-tipo">Casa</div></div>
+      <div class="card-body"><h3>Casa en El Millón</h3><p class="card-ubicacion">📍 El Millón, S.D. Este</p><div class="card-detalles"><span>🛏 4 hab.</span><span>🚿 3 baños</span><span>📐 195 m²</span></div></div>
+    </div>
+ 
+    <!-- APARTAMENTOS -->
+    <div class="card" data-tipo="apartamento">
+      <div class="card-img-wrap"><img data-src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&q=80" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Apartamento" class="lazy"><div class="tag-precio">$95,000</div><div class="tag-tipo">Apartamento</div></div>
+      <div class="card-body"><h3>Moderno Apto en Piantini</h3><p class="card-ubicacion">📍 Piantini, Santo Domingo</p><div class="card-detalles"><span>🛏 2 hab.</span><span>🚿 2 baños</span><span>📐 95 m²</span></div></div>
+    </div>
+    <div class="card" data-tipo="apartamento">
+      <div class="card-img-wrap"><img data-src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&q=80" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Apartamento" class="lazy"><div class="tag-precio">$1,800/mes</div><div class="tag-tipo">Alquiler</div></div>
+      <div class="card-body"><h3>Penthouse en Naco</h3><p class="card-ubicacion">📍 Naco, Santo Domingo</p><div class="card-detalles"><span>🛏 3 hab.</span><span>🚿 2 baños</span><span>📐 140 m²</span></div></div>
+    </div>
+    <div class="card" data-tipo="apartamento">
+      <div class="card-img-wrap"><img data-src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=400&q=80" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Apartamento" class="lazy"><div class="tag-precio">$75,000</div><div class="tag-tipo">Apartamento</div></div>
+      <div class="card-body"><h3>Apto Amueblado en Evaristo Morales</h3><p class="card-ubicacion">📍 Evaristo Morales, S.D.</p><div class="card-detalles"><span>🛏 1 hab.</span><span>🚿 1 baño</span><span>📐 65 m²</span></div></div>
+    </div>
+    <div class="card" data-tipo="apartamento">
+      <div class="card-img-wrap"><img data-src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400&q=80" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Apartamento" class="lazy"><div class="tag-precio">$130,000</div><div class="tag-tipo">Apartamento</div></div>
+      <div class="card-body"><h3>Apto Vista al Mar en Mirador Sur</h3><p class="card-ubicacion">📍 Mirador Sur, S.D.</p><div class="card-detalles"><span>🛏 3 hab.</span><span>🚿 2 baños</span><span>📐 115 m²</span></div></div>
+    </div>
+    <div class="card" data-tipo="apartamento">
+      <div class="card-img-wrap"><img data-src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=400&q=80" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Apartamento" class="lazy"><div class="tag-precio">$1,100/mes</div><div class="tag-tipo">Alquiler</div></div>
+      <div class="card-body"><h3>Estudio en Bella Vista</h3><p class="card-ubicacion">📍 Bella Vista, S.D.</p><div class="card-detalles"><span>🛏 1 hab.</span><span>🚿 1 baño</span><span>📐 55 m²</span></div></div>
+    </div>
+    <div class="card" data-tipo="apartamento">
+      <div class="card-img-wrap"><img data-src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&q=80" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Apartamento" class="lazy"><div class="tag-precio">$210,000</div><div class="tag-tipo">Apartamento</div></div>
+      <div class="card-body"><h3>Apto de Lujo en La Esperilla</h3><p class="card-ubicacion">📍 La Esperilla, S.D.</p><div class="card-detalles"><span>🛏 4 hab.</span><span>🚿 3 baños</span><span>📐 160 m²</span></div></div>
+    </div>
+ 
+    <!-- VILLAS -->
+    <div class="card" data-tipo="villa">
+      <div class="card-img-wrap"><img data-src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400&q=80" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Villa" class="lazy"><div class="tag-precio">$420,000</div><div class="tag-tipo">Villa</div></div>
+      <div class="card-body"><h3>Villa con Piscina en Cap Cana</h3><p class="card-ubicacion">📍 Punta Cana</p><div class="card-detalles"><span>🛏 5 hab.</span><span>🚿 4 baños</span><span>📐 380 m²</span></div></div>
+    </div>
+    <div class="card" data-tipo="villa">
+      <div class="card-img-wrap"><img data-src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&q=80" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Villa" class="lazy"><div class="tag-precio">$550,000</div><div class="tag-tipo">Villa</div></div>
+      <div class="card-body"><h3>Villa Frente al Mar en Bávaro</h3><p class="card-ubicacion">📍 Bávaro, La Altagracia</p><div class="card-detalles"><span>🛏 6 hab.</span><span>🚿 5 baños</span><span>📐 480 m²</span></div></div>
+    </div>
+    <div class="card" data-tipo="villa">
+      <div class="card-img-wrap"><img data-src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=400&q=80" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Villa" class="lazy"><div class="tag-precio">$780,000</div><div class="tag-tipo">Villa</div></div>
+      <div class="card-body"><h3>Villa Privada en Casa de Campo</h3><p class="card-ubicacion">📍 La Romana</p><div class="card-detalles"><span>🛏 7 hab.</span><span>🚿 6 baños</span><span>📐 620 m²</span></div></div>
+    </div>
+    <div class="card" data-tipo="villa">
+      <div class="card-img-wrap"><img data-src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=400&q=80" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Villa" class="lazy"><div class="tag-precio">$5,500/mes</div><div class="tag-tipo">Alquiler</div></div>
+      <div class="card-body"><h3>Villa Vacacional en Las Terrenas</h3><p class="card-ubicacion">📍 Las Terrenas, Samaná</p><div class="card-detalles"><span>🛏 4 hab.</span><span>🚿 3 baños</span><span>📐 310 m²</span></div></div>
+    </div>
+    <div class="card" data-tipo="villa">
+      <div class="card-img-wrap"><img data-src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=400&q=80" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Villa" class="lazy"><div class="tag-precio">$340,000</div><div class="tag-tipo">Villa</div></div>
+      <div class="card-body"><h3>Villa Moderna en Jarabacoa</h3><p class="card-ubicacion">📍 Jarabacoa, La Vega</p><div class="card-detalles"><span>🛏 4 hab.</span><span>🚿 3 baños</span><span>📐 260 m²</span></div></div>
+    </div>
+ 
+    <!-- TERRENOS -->
+    <div class="card" data-tipo="terreno">
+      <div class="card-img-wrap"><img data-src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&q=80" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Terreno" class="lazy"><div class="tag-precio">$45,000</div><div class="tag-tipo">Terreno</div></div>
+      <div class="card-body"><h3>Terreno Residencial en Guerra</h3><p class="card-ubicacion">📍 Guerra, S.D. Este</p><div class="card-detalles"><span>📐 500 m²</span><span>🗺 Plano</span><span>⚡ Servicios</span></div></div>
+    </div>
+    <div class="card" data-tipo="terreno">
+      <div class="card-img-wrap"><img data-src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&q=80" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Terreno" class="lazy"><div class="tag-precio">$120,000</div><div class="tag-tipo">Terreno</div></div>
+      <div class="card-body"><h3>Solar Comercial en Santiago</h3><p class="card-ubicacion">📍 Santiago de los Caballeros</p><div class="card-detalles"><span>📐 1,200 m²</span><span>🗺 Esquinero</span><span>⚡ Servicios</span></div></div>
+    </div>
+    <div class="card" data-tipo="terreno">
+      <div class="card-img-wrap"><img data-src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Terreno" class="lazy"><div class="tag-precio">$280,000</div><div class="tag-tipo">Terreno</div></div>
+      <div class="card-body"><h3>Finca con Vista al Mar en Samaná</h3><p class="card-ubicacion">📍 Samaná</p><div class="card-detalles"><span>📐 8,500 m²</span><span>🗺 Vista mar</span><span>⚡ Servicios</span></div></div>
+    </div>
+ 
+  </div>
+</section>
+ 
+<!-- MAPA: Librería Leaflet.js -->
+<section id="mapa-section" style="background:#f7f3ec;">
+  <h2 class="section-title">Mapa de propiedades</h2>
+  <p class="section-sub">Explora la ubicación de cada propiedad en el mapa — haz clic en los marcadores</p>
+  <div id="mapa" style="height:420px; border-radius:14px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,0.1);"></div>
+  <p style="font-size:12px;color:#888;margin-top:10px;">📦 Librería usada: <strong>Leaflet.js v1.9.4</strong> con mapas de <strong>OpenStreetMap</strong> (gratuitos y de código abierto)</p>
+</section>
+ 
+<!-- ESTADÍSTICAS: Chart.js -->
+<section id="estadisticas">
+  <h2 class="section-title">Estadísticas del mercado</h2>
+  <p class="section-sub">Precio promedio por tipo de propiedad en nuestro catálogo</p>
+  <div style="max-width:600px; margin:0 auto;">
+    <canvas id="graficaPrecios"></canvas>
+  </div>
+  <p style="font-size:12px;color:#888;margin-top:16px;text-align:center;">📦 Librería usada: <strong>Chart.js v4.4.0</strong> — compatible con todos los navegadores modernos</p>
+</section>
+ 
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div style="text-align:center;margin-bottom:2.5rem;">
+    <h2 class="section-title">¿Por qué elegir NidoHogar?</h2>
+    <p class="section-sub">Te acompañamos en cada paso del proceso</p>
+  </div>
+  <div class="servicios-grid">
+    <div class="servicio-card"><div class="servicio-icon">🔍</div><h3>Búsqueda personalizada</h3><p>Analizamos tus necesidades y encontramos las propiedades que mejor se adaptan a ti.</p></div>
+    <div class="servicio-card"><div class="servicio-icon">📋</div><h3>Asesoría legal</h3><p>Nuestros abogados especializados te guían en todos los trámites y contratos.</p></div>
+    <div class="servicio-card"><div class="servicio-icon">💰</div><h3>Financiamiento</h3><p>Te conectamos con las mejores opciones de crédito hipotecario del mercado.</p></div>
+    <div class="servicio-card"><div class="servicio-icon">🤝</div><h3>Acompañamiento total</h3><p>Estamos contigo desde la primera visita hasta la entrega de llaves.</p></div>
+  </div>
+</section>
+ 
+<!-- TESTIMONIOS -->
+<section id="testimonios">
+  <div style="text-align:center;margin-bottom:2.5rem;">
+    <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+    <p class="section-sub">Historias reales de familias que encontraron su hogar</p>
+  </div>
+  <div class="testimonios-grid">
+    <div class="testimonio"><div class="estrellas">★★★★★</div><p>"NidoHogar hizo realidad el sueño de tener mi propia casa. El equipo fue increíblemente paciente y profesional."</p><div class="autor"><div class="avatar">MR</div><div class="autor-info"><strong>María Rodríguez</strong><span>Santo Domingo</span></div></div></div>
+    <div class="testimonio"><div class="estrellas">★★★★★</div><p>"Encontré el apartamento perfecto en menos de dos semanas. La asesoría sobre financiamiento fue clave."</p><div class="autor"><div class="avatar">JP</div><div class="autor-info"><strong>Juan Pablo Torres</strong><span>Santiago</span></div></div></div>
+    <div class="testimonio"><div class="estrellas">★★★★★</div><p>"Vendí mi propiedad en tiempo récord y al mejor precio posible. Los recomiendo totalmente."</p><div class="autor"><div class="avatar">AC</div><div class="autor-info"><strong>Ana Castillo</strong><span>Punta Cana</span></div></div></div>
+  </div>
+</section>
+ 
+<!-- CONTACTO con validación y seguridad -->
+<section id="contacto">
+  <div class="contacto-grid">
+    <div class="contacto-info">
+      <h2>Hablemos hoy</h2>
+      <p>Contáctanos y un asesor te atenderá en menos de 24 horas.</p>
+      <div class="info-item">📞 <span><strong>Teléfono:</strong> +1 (809) 555-0100</span></div>
+      <div class="info-item">✉️ <span><strong>Email:</strong> info@nidohogar.com</span></div>
+      <div class="info-item">📍 <span><strong>Oficina:</strong> Av. Winston Churchill, Santo Domingo</span></div>
+      <div class="info-item">🕒 <span><strong>Horario:</strong> Lun–Vie 8am–6pm · Sáb 9am–2pm</span></div>
+      <div class="seguridad-badge">🔒 Formulario protegido con validación y sanitización XSS</div>
+    </div>
+    <div class="form-card">
+      <form id="contactoForm" onsubmit="enviarFormulario(event)">
+        <div class="form-group"><label>Nombre completo</label><input id="inputNombre" type="text" placeholder="Tu nombre" required /></div>
+        <div class="form-group"><label>Teléfono</label><input id="inputTel" type="tel" placeholder="+1 (809) 000-0000" required /></div>
+        <div class="form-group"><label>Correo electrónico</label><input id="inputEmail" type="email" placeholder="tu@correo.com" required /></div>
+        <div class="form-group"><label>¿Qué necesitas?</label><select><option>Comprar una propiedad</option><option>Vender mi propiedad</option><option>Alquilar</option><option>Información general</option></select></div>
+        <div class="form-group"><label>Mensaje (opcional)</label><textarea rows="3" placeholder="Cuéntanos más sobre lo que buscas..."></textarea></div>
+        <div id="formError" class="form-error"></div>
+        <button type="submit" class="btn-enviar">Enviar mensaje ✓</button>
+      </form>
+      <div class="mensaje-exito" id="mensajeExito">🎉 ¡Mensaje enviado! Te contactaremos pronto.</div>
+    </div>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="logo">Nido<span>Hogar</span></span><p>Tu aliado de confianza en bienes raíces. Hacemos realidad el sueño de cada familia.</p></div>
+    <div><h4>Explorar</h4><ul><li><a href="#propiedades">Propiedades</a></li><li><a href="#mapa-section">Mapa</a></li><li><a href="#estadisticas">Estadísticas</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="#">Política de privacidad</a></li><li><a href="#">Términos de uso</a></li><li><a href="#">Cookies</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 NidoHogar · Todos los derechos reservados · Hecho con ❤️ en República Dominicana</p></div>
+</footer>
+ 
+<script src="BienesRaices.js"></script>
+</body>
+</html>
